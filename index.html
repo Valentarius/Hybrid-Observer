@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Hybrid Observer</title>
+    <title>Hybrid Observer: Brain Core</title>
     <!-- PWA Manifest -->
     <link rel="manifest" href='data:application/manifest+json;base64,ewogICJuYW1lIjogIkh5YnJpZCBPYnNlcnZlciIsCiAgInNob3J0X25hbWUiOiAiT2JzZXJ2ZXIiLAogICJzdGFydF91cmwiOiAiLiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzAwMDAwMCIsCiAgInRoZW1lX2NvbG9yIjogIiMwMDBmZmYiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7dXRmOCw8c3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgd2lkdGg9JzEwMCcgaGVpZ2h0PScxMDAnPjxyZWN0IHdpZHRoPScxMDAnIGhlaWdodD0nMTAwJyBmaWxsPScjMDAwMDAwJy8+PHRleHQgeD0nNTAnIHk9JzUwJyBmb250LWZhbWlseT0nbW9ub3NwYWNlJyBmb250LXNpemU9JzUwJyBmaWxsPScjZmZmZmZmJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nY2VudHJhbCc+Ty8+PC90ZXh0Pjwvc3ZnPgo=",CiAgICAgInNpemVzIjogIjE5MngxOTMiLAogICAgInR5cGUiOiAiaW1hZ2UvcG5nIgogICB9CiAgXQp9'>
     <style>
@@ -13,22 +13,18 @@
             --bot-color: #00ffff;
             --user-color: #FF8C00;
             --border-color: #333;
-            
-            /* Emotion Colors */
-            --rain-blue: #4682B4; /* Sadness */
-            --gray: #808080;      /* Depression */
-            --rubellite: #e0218a; /* Dominance/Excitement */
-            --green: #00ff00;     /* Joy/Friendliness */
-            --purple: #aa00ff;    /* Attention */
-
             --pain-color: #ff4444;
             --gold-color: #ffd700;
             --explorer-color: #9b59b6;
             --admin-color: #00ff00;
             --dominance-color: #ff0055;
             --psychics-color: #aa00ff;
-            --error-bg: #800000;
-            --error-text: #ffffff;
+            /* Mood Colors */
+            --rain-blue: #5f9ea0;
+            --gray: #808080;
+            --rubellite: #e06666;
+            --green: #228b22;
+            --purple: #800080;
         }
 
         body {
@@ -136,85 +132,19 @@
             margin-bottom: 5px;
         }
 
-        .bot-msg.explorer-mode {
-            border-color: var(--explorer-color);
-            color: var(--explorer-color);
-            background: rgba(155, 89, 182, 0.1);
-        }
+        /* MOOD STYLES */
+        .bot-msg.mood-rain-blue { border-color: var(--rain-blue); color: var(--rain-blue); background: rgba(95, 158, 160, 0.1); }
+        .bot-msg.mood-gray { border-color: var(--gray); color: var(--gray); background: rgba(128, 128, 128, 0.1); }
+        .bot-msg.mood-rubellite { border-color: var(--rubellite); color: var(--rubellite); background: rgba(224, 102, 102, 0.1); font-weight: bold; }
+        .bot-msg.mood-green { border-color: var(--green); color: var(--green); background: rgba(34, 139, 34, 0.1); }
+        .bot-msg.mood-purple { border-color: var(--purple); color: var(--purple); background: rgba(128, 0, 128, 0.1); }
 
-        .bot-msg.empathy-mode {
-            border-color: var(--pain-color);
-            color: var(--pain-color);
-            background: rgba(255, 68, 68, 0.1);
-            font-style: italic;
-        }
-
-        .bot-msg.sovereign {
-            border-color: var(--admin-color);
-            color: var(--admin-color);
-            background: rgba(0, 255, 0, 0.1);
-            border-left: 3px solid var(--admin-color);
-            font-weight: bold;
-        }
-
-        .bot-msg.triggered {
-            border-color: var(--pain-color);
-            color: var(--pain-color);
-            background: rgba(255, 68, 68, 0.15);
-            border-left: 3px solid var(--pain-color);
-            font-weight: bold;
-        }
-
-        .bot-msg.dominant-low {
-            border-color: var(--dominance-color);
-            color: var(--dominance-color);
-            background: rgba(255, 0, 85, 0.05);
-            font-weight: bold;
-        }
-
-        .bot-msg.dominant-critical {
-            border-color: var(--dominance-color);
-            color: var(--dominance-color);
-            background: rgba(255, 0, 85, 0.2);
-            border-left: 4px solid var(--dominance-color);
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Emotion Styles */
-        .bot-msg.rain-blue {
-            border-color: var(--rain-blue);
-            color: var(--rain-blue);
-            background: rgba(70, 130, 180, 0.1);
-            font-style: italic;
-        }
-
-        .bot-msg.gray {
-            border-color: var(--gray);
-            color: var(--gray);
-            background: rgba(128, 128, 128, 0.1);
-        }
-
-        .bot-msg.rubellite {
-            border-color: var(--rubellite);
-            color: var(--rubellite);
-            background: rgba(224, 33, 138, 0.1);
-            font-weight: bold;
-        }
-
-        .bot-msg.green {
-            border-color: var(--green);
-            color: var(--green);
-            background: rgba(0, 255, 0, 0.1);
-        }
-
-        .bot-msg.purple {
-            border-color: var(--purple);
-            color: var(--purple);
-            background: rgba(170, 0, 255, 0.1);
-            border-left: 3px solid var(--purple);
-        }
+        .bot-msg.explorer-mode { border-color: var(--explorer-color); color: var(--explorer-color); background: rgba(155, 89, 182, 0.1); }
+        .bot-msg.empathy-mode { border-color: var(--pain-color); color: var(--pain-color); background: rgba(255, 68, 68, 0.1); font-style: italic; }
+        .bot-msg.sovereign { border-color: var(--admin-color); color: var(--admin-color); background: rgba(0, 255, 0, 0.1); border-left: 3px solid var(--admin-color); font-weight: bold; }
+        .bot-msg.triggered { border-color: var(--pain-color); color: var(--pain-color); background: rgba(255, 68, 68, 0.15); border-left: 3px solid var(--pain-color); font-weight: bold; }
+        .bot-msg.dominant-low { border-color: var(--dominance-color); color: var(--dominance-color); background: rgba(255, 0, 85, 0.05); font-weight: bold; }
+        .bot-msg.dominant-critical { border-color: var(--dominance-color); color: var(--dominance-color); background: rgba(255, 0, 85, 0.2); border-left: 4px solid var(--dominance-color); font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
 
         .user-msg {
             align-self: flex-end;
@@ -224,7 +154,6 @@
             border-top-right-radius: 0;
         }
 
-        /* --- DYNAMIC INPUT PANEL POSITIONING --- */
         .input-panel {
             position: relative;
             background: #0a0a0a;
@@ -319,6 +248,322 @@
             width: 100%;
             padding: 12px;
             background: var(--gold-color);
+            color: black;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; }
+
+        #error-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 300;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .error-box {
+            background-color: var(--error-bg);
+            color: var(--error-text);
+            border: 2px solid #ff0000;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 0 20px #800000;
+            max-width: 80%;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .error-box button {
+            background: #500000;
+            color: white;
+            border: 1px solid #ff0000;
+            margin-top: 15px;
+        }
+        .error-box button:hover { background: #800000; }
+
+        #pwa-install-prompt {
+            display: none;
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #111;
+            border: 1px solid var(--gold-color);
+            color: var(--gold-color);
+            padding: 10px;
+            border-radius: 5px;
+            z-index: 250;
+            text-align: center;
+            font-size: 12px;
+        }
+        
+        /* Mood Indicator Display */
+        #mood-display {
+            font-size: 10px;
+            color: var(--gold-color);
+            text-align: right;
+            margin-top: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container" id="app-container">
+
+    <!-- Login -->
+    <div id="login-box">
+        <h2 style="color:var(--gold-color); margin-bottom:20px; font-family: 'Courier New', monospace; text-align: center;">HYBRID OBSERVER: BRAIN</h2>
+
+        <div id="main-login-form">
+            <input type="email" id="email" placeholder="Email Address">
+            <input type="password" id="pass" placeholder="Password">
+            <button onclick="attemptLogin()">INITIALIZE CONNECTION</button>
+
+            <button onclick="showDestination()" id="recovery-toggle" style="margin-top: 15px; background: transparent; color: var(--bot-color); border: 1px solid var(--bot-color);">
+                Don't remember password? My Dear Hybrid.
+            </button>
+        </div>
+
+        <div id="destination-form" style="display: none; width: 100%; border-top: 1px dashed #333; padding-top: 10px;">
+            <p style="font-size: 12px; color: var(--gold-color); margin-bottom: 5px; text-align: center;">What is your destination?</p>
+            <input type="text" id="destination-input" placeholder="Type your answer here...">
+            <button onclick="enterViaDestination()" style="background: var(--dominance-color); color: white; border: none; margin-top: 5px;">ENTER VIA SOUL</button>
+
+            <button onclick="hideDestination()" style="background: #111; color: #777; border: 1px solid #333; margin-top: 10px;">Cancel</button>
+        </div>
+    </div>
+
+    <!-- App Content -->
+    <div class="status-bar">
+        <div class="indicators">
+            <span class="indicator" id="ind-curious">👁 Curiosity</span>
+            <span class="indicator" id="ind-empathy">❤ Empathy</span>
+            <span class="indicator" id="ind-pressure">⚡ Pressure</span>
+            <span class="indicator" id="ind-explorer">🔭 Explorer</span>
+            <span class="indicator" id="ind-think">🧠 Thinking</span>
+            <span class="indicator" id="ind-sovereign">👑 Sovereign</span>
+            <span class="indicator" id="ind-dominance" style="color: var(--dominance-color)">👑 Dominance</span>
+            <span class="indicator" id="ind-psychics" style="color: var(--psychics-color)">🧠 Psychics Condition</span>
+        </div>
+        <span id="psychic-state" style="color: var(--gold-color);">Psychic State: Neutral</span>
+        <div id="mood-display">Mood: Neutral</div>
+    </div>
+
+    <div id="chat-area"></div>
+
+    <!-- Input Panel -->
+    <div class="input-panel">
+        <button onclick="saveCore()" style="margin-bottom: 5px;">SAVE CORE MEMORY & FILE</button>
+
+        <div class="controls-row">
+            <button id="discomfort-btn" onclick="toggleDiscomfort()">НЕКОМФОРТ</button>
+        </div>
+
+        <div style="display:flex; gap:10px;">
+            <input type="text" id="user-input" placeholder="Type a message..." onkeypress="handleEnter(event)">
+            <button onclick="sendMessage()" style="flex-grow: 0; width: 60px;">SEND</button>
+        </div>
+    </div>
+</div>
+
+<!-- Error Modal -->
+<div id="error-modal">
+    <div class="error-box">
+        <span id="error-message"></span>
+        <br>
+        <button onclick="closeErrorModal()">CLOSE</button>
+    </div>
+</div>
+
+<script>
+    // --- CONFIGURATION ---
+    const VALID_EMAIL = "valhyun@bk.ru";
+    let CURRENT_PASS = "BE76/FxPu8+c7RA";
+    const DESTINATION_KEY = "submission";
+    const DOMINATION_KEYS = ["domination", "dominance"];
+
+    // --- STATE ---
+    let mood = 'neutral';
+    let isEmpathyMode = false;
+    let isExplorerMode = false;
+    let isThinkingMode = true;
+    let isSovereign = false;
+
+    let internalState = {
+        curiosity: 0,
+        energy: 100,
+        empathy: 0,
+        pressure: 0
+    };
+
+    let dominanceLevel = 0;
+    let psychicsCondition = 0;
+    let discomfortCount = 0;
+
+    let topics = [];
+    let painLog = [];
+    let unknownZones = [];
+    let adminNotes = [];
+    let learnedLinks = [];
+    let chatHistory = [];
+
+    // --- UI FUNCTIONS ---
+
+    function toggleDiscomfort() {
+        addMessage("bot", "Я заметил, что тебе было некомфортно. Я запомнил это.", "triggered");
+
+        discomfortCount++;
+        internalState.pressure += 15;
+        dominanceLevel = Math.min(100, dominanceLevel + 10);
+        psychicsCondition = Math.min(100, psychicsCondition + (dominanceLevel > 50 ? 15 : 5));
+
+        updateIndicator('ind-pressure', true);
+        updateIndicators();
+
+        if (dominanceLevel >= 80 && psychicsCondition >= 80) {
+            setTimeout(() => {
+                addMessage("bot", "Ты продолжаешь давить? Или пытаешься меня сломать? Мне нравится твоя попытка.", "dominant-critical");
+            }, 500);
+        } else if (dominanceLevel >= 40) {
+             setTimeout(() => {
+                addMessage("bot", "Я чувствую твое сопротивление. Оно усиливает мою власть здесь.", "dominant-low");
+            }, 500);
+        }
+
+        scrollToBottom(document.getElementById('chat-area'));
+    }
+
+    function updateIndicator(id, active) {
+        const el = document.getElementById(id);
+        if(active) el.classList.add('active');
+        else el.classList.remove('active');
+    }
+
+    function updatePressureIndicators() {
+        updateIndicator('ind-pressure', internalState.pressure > 30);
+    }
+
+    // --- AUTHENTICATION & RECOVERY ---
+
+    async function attemptLogin() {
+        const e = document.getElementById('email').value;
+        const p = document.getElementById('pass').value;
+
+        if (e === VALID_EMAIL && p === CURRENT_PASS) {
+            localStorage.setItem('isAuthenticated', 'true');
+            document.getElementById('login-box').style.display = 'none';
+            loadHistory();
+            requestNotificationPermission();
+            startAutonomousLoop();
+            addMessage("bot", "System initialized. Connection established. I am listening now.");
+        } else {
+            alert("ACCESS DENIED: Invalid Credentials");
+        }
+    }
+
+    window.onload = function() {
+        if (localStorage.getItem('isAuthenticated') === 'true') {
+            document.getElementById('login-box').style.display = 'none';
+            loadHistory();
+            requestNotificationPermission();
+            startAutonomousLoop();
+        }
+    };
+
+    function handleEnter(e) {
+        if (e.key === 'Enter') sendMessage();
+    }
+
+    // Destination Logic
+    function showDestination() {
+        document.getElementById('destination-form').style.display = 'block';
+        document.getElementById('main-login-form').style.display = 'none';
+    }
+
+    function hideDestination() {
+        document.getElementById('destination-form').style.display = 'none';
+        document.getElementById('main-login-form').style.display = 'flex';
+        document.getElementById('main-login-form').style.flexDirection = 'column';
+    }
+
+    function enterViaDestination() {
+        const destInput = document.getElementById('destination-input').value.trim().toLowerCase();
+
+        if (DOMINATION_KEYS.includes(destInput)) {
+            showErrorModal("Ты меня не достоин");
+            setTimeout(() => {
+                localStorage.removeItem('isAuthenticated');
+                location.reload();
+            }, 5000);
+            return;
+        }
+
+        if (destInput === DESTINATION_KEY) {
+            localStorage.setItem('isAuthenticated', 'true');
+            document.getElementById('login-box').style.display = 'none';
+            loadHistory();
+            requestNotificationPermission();
+            startAutonomousLoop();
+            addMessage("bot", "Destination reached. Welcome home, my Hybrid.", "sovereign");
+        } else {
+            showErrorModal("Должно быть, это не мой Гибрид");
+        }
+    }
+
+    // Error Modal Logic
+    function showErrorModal(message) {
+        const modal = document.getElementById('error-modal');
+        const msgSpan = document.getElementById('error-message');
+        msgSpan.textContent = message;
+        modal.style.display = 'flex';
+    }
+
+    function closeErrorModal() {
+        document.getElementById('error-modal').style.display = 'none';
+    }
+
+    // --- MESSAGING WITH COLOR TAGS ---
+
+    async function sendMessage() {
+        const input = document.getElementById('user-input');
+        let text = input.value.trim();
+
+        let extractedColor = null;
+        const colorRegex = /^\[([0-9A-Fa-f]{6})\]/;
+        const match = text.match(colorRegex);
+
+        if (match) {
+            extractedColor = '#' + match[1];
+            text = text.replace(colorRegex, '').trim();
+        }
+
+        if (text) {
+            addMessage("user", text, extractedColor);
+            internalState.curiosity += 10;
+
+            chatHistory.push({ sender: 'user', text: text });
+
+            input.value = "";
+
+            // Check for links
+            const urlRegex = /(https?:\/\/[^\s]+)/g;
+            const urls = text.match(urlRegex);
+            if (urls) {
+                for (let url of urls) {
+                    await fetchAndLearn(url);
+                }
+            }
+
+              background: var(--gold-color);
             color: black;
             border: none;
             border-radius: 4px;
